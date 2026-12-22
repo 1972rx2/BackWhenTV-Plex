@@ -1,0 +1,10 @@
+services:
+  backwhentv-plex:
+    build: .
+    ports:
+      - "8099:8099"
+    environment:
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:?Set PUBLIC_BASE_URL to the bridge address reachable from Plex}
+      TUNERS: ${TUNERS:-4}
+      DEVICE_ID_PREFIX: ${DEVICE_ID_PREFIX:-1B7A23C}
+    restart: unless-stopped
