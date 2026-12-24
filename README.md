@@ -38,6 +38,21 @@ The default device ID is suitable for one bridge. If you run multiple copies at 
 
 The bridge can coexist with a physical HDHomeRun as a separate Plex tuner. The physical tuner is not changed by this setup.
 
+## Add the bridge to Jellyfin
+
+Jellyfin's built-in M3U tuner and XMLTV provider work with this bridge. A custom Jellyfin plugin is not required.
+
+1. In Jellyfin, open **Dashboard → Live TV → Tuner Devices → Add Tuner Device**.
+2. Set **Tuner type** to **M3U Tuner**.
+3. Set **File or URL** to `http://YOUR_UNRAID_IP:8099/playlist.m3u`. Set **Simultaneous stream limit** to the number of streams you want Jellyfin to use (for example, `4`), then click **Save**.
+4. Under **TV Guide Data Providers**, click **Add Provider → XMLTV**.
+5. Set **File or URL** to `http://YOUR_UNRAID_IP:8099/guide.xml`. Keep **Enable for all tuner devices** checked to share this guide across tuners, or select the BackWhenTV M3U tuner if you only want it on that tuner. Click **Save**.
+6. Click **Refresh Guide Data** and wait for the import to finish.
+7. Open the XMLTV provider's menu and choose **Map Channels** to review the matches. This bridge uses matching channel IDs in its M3U and XMLTV files, so Jellyfin can match the channels automatically. During setup, Jellyfin matched all 177 bridge channels. If any are unmatched, select the corresponding XMLTV entry manually.
+8. Open **Live TV** and try a channel.
+
+Use the Unraid server's LAN address in both URLs so Jellyfin can reach the bridge. Do not use `localhost` unless Jellyfin and the bridge share the same network namespace.
+
 ## Docker Compose
 
 For a regular Docker host, set `PUBLIC_BASE_URL` to that host's stable LAN address in a `.env` file next to `compose.yaml`:
@@ -75,4 +90,5 @@ This project is independent of Plex, SiliconDust and BackWhenTV.
 - [Plex XMLTV guide setup](https://support.plex.tv/articles/using-an-xmltv-guide/)
 - [Plex supported tuners](https://support.plex.tv/articles/225877427-supported-dvr-tuners-and-antennas/)
 - [HDHomeRun HTTP API](https://info.hdhomerun.com/info/http_api)
+- [Jellyfin Live TV setup](https://jellyfin.org/docs/general/server/live-tv/setup-guide/)
 - [Jellyfin BackWhenTV bridge](https://github.com/1972rx2/JellyfinBackWhenTV)
