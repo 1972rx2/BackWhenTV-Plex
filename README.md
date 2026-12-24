@@ -27,7 +27,7 @@ The default device ID is suitable for one bridge. If you run multiple copies at 
 
 ## Add the tuner and XMLTV guide in Plex
 
-1. In Plex Web, open **Settings → Kramer → Live TV & DVR** and click **Set Up Plex Tuner**. Select your Plex server if it has a different name.
+1. In Plex Web, open **Settings → Server Name → Live TV & DVR** and click **Set Up Plex Tuner**. Select your Plex server if it has a different name.
 2. Click **Don't see your HDHomeRun device? Enter its network address manually**.
 3. Enter `http://YOUR_UNRAID_IP:8099` and click **Connect**.
 4. When Plex lists the devices, click **Setup Device** on **BackWhenTV Plex Bridge**. If Plex also found a physical HDHomeRun, leave that card alone unless you are setting it up separately.
